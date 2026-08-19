@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# HyperFrames local cache / working state
+.hyperframes/
+
+# Rendered output
+output/
+renders/
+*.mp4
+*.mov
+*.webm
+*.gif
+frames/
+
+# Generated media / large binaries dropped into the project
+assets/**/*.mp4
+assets/**/*.mov
+assets/**/*.wav
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
