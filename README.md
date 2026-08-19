@@ -36,13 +36,22 @@ demand, and drives the production loop.
 npm run present  # serve the deck in presenter mode  ← start here
 npm run dev      # Studio preview / timeline editor (long-running — background it)
 npm run check    # lint + runtime + layout + motion + contrast
+npm run render   # linear MP4 of the whole 132s timeline
 npm run publish  # publish and get a shareable link
 ```
 
-`npm run render` exists but **must not be pointed at this deck**: a slideshow is
-authored as several top-level scene compositions with no master root, so
-`render` resolves only the first one and writes a silently truncated MP4. The
-supported outputs are the live `present` deck and per-slide `snapshot` stills.
+`render` works here because the deck has a real root composition spanning the
+whole timeline (see below). The usual slideshow caveat — that `render` resolves
+only the first of several top-level scene compositions and writes a truncated
+MP4 — does not apply. Two things to know about the linear export:
+
+- It includes the **branch slides** (112–132s), which a presenter would only
+  reach by clicking the hotspot. For a main-line-only cut, set the root
+  `data-duration` to `112` before rendering.
+- Fragments are *hold points*, so linear playback shows each beat animating and
+  then resting. It is a recording of the deck, not a paced explainer video.
+
+Rendering needs `ffmpeg` on PATH (`apt-get install -y ffmpeg`).
 
 `npx hyperframes docs <topic>` gives offline reference docs
 (`data-attributes`, `gsap`, `compositions`, `rendering`, `examples`,
