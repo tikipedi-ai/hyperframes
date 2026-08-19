@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <title>Biology — a HyperFrames deck</title>
+    <script src="assets/gsap.min.js"></script>
     <style>
       * {
         margin: 0;
@@ -12,48 +13,2700 @@
       }
       html,
       body {
-        margin: 0;
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #000;
+        background: #050d13;
       }
       body {
-        font-family: "Inter", sans-serif;
+        position: relative;
+        font-family: system-ui, sans-serif;
+        color: #eaf6f2;
+        -webkit-font-smoothing: antialiased;
       }
-      code,
-      pre,
-      .monospace {
-        font-family: "JetBrains Mono", monospace;
+      .mono {
+        font-family: ui-monospace, monospace;
+      }
+
+      /* ---------- scene shell ---------- */
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      .scene {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      .bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(1100px 780px at 78% 18%, rgba(56, 189, 248, 0.14), transparent 62%),
+          radial-gradient(900px 700px at 12% 88%, rgba(74, 222, 128, 0.12), transparent 60%),
+          linear-gradient(160deg, #061119 0%, #050d13 52%, #04090e 100%);
+      }
+      .bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(122, 190, 190, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(122, 190, 190, 0.05) 1px, transparent 1px);
+        background-size: 120px 120px;
+      }
+      .body {
+        position: absolute;
+        inset: 0;
+        padding: 74px 104px 68px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ---------- typography ---------- */
+      .eyebrow {
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #38bdf8;
+      }
+      .h1 {
+        margin-top: 16px;
+        min-height: 140px;
+        font-size: 62px;
+        line-height: 1.13;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        max-width: 1500px;
+      }
+      .h1.big {
+        font-size: 82px;
+        max-width: 1000px;
+      }
+      .accent {
+        color: #4ade80;
+      }
+      .accent-c {
+        color: #38bdf8;
+      }
+      .accent-a {
+        color: #fbbf24;
+      }
+      .accent-p {
+        color: #f472b6;
+      }
+      .accent-v {
+        color: #a78bfa;
+      }
+      .lede {
+        font-size: 40px;
+        line-height: 1.42;
+        color: #9dbdb9;
+        max-width: 880px;
+      }
+      .w {
+        display: inline-block;
+        will-change: transform;
+      }
+      .stage {
+        position: relative;
+        flex: 1;
+        margin-top: 36px;
+      }
+
+      /* ---------- shared chrome ---------- */
+      .chip {
+        display: inline-block;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 2px solid rgba(154, 205, 205, 0.28);
+        background: rgba(10, 30, 38, 0.6);
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: #9dbdb9;
+        will-change: transform;
+      }
+      .card {
+        border: 2px solid rgba(122, 190, 190, 0.2);
+        border-radius: 22px;
+        background: rgba(8, 24, 32, 0.72);
+        padding: 24px 30px;
+        will-change: transform;
+      }
+      .card-name {
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      .card-desc {
+        margin-top: 8px;
+        font-size: 34px;
+        line-height: 1.3;
+        color: #9dbdb9;
+      }
+      .hint {
+        position: absolute;
+        right: 104px;
+        bottom: 14px;
+        font-size: 30px;
+        letter-spacing: 0.08em;
+        color: #6f918f;
+      }
+      .num {
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum" 1;
       }
     </style>
   </head>
   <body>
+    <script type="application/hyperframes-slideshow+json">
+      {
+        "slides": [
+          {
+            "sceneId": "helix",
+            "startTime": 0,
+            "endTime": 10,
+            "notes": "Open cold on the helix. Say the four letters out loud — A, T, G, C — then hold two beats before advancing. The point of the whole deck is that everything after this is the same code at a different scale."
+          },
+          {
+            "sceneId": "cell",
+            "startTime": 10,
+            "endTime": 26,
+            "notes": "Five fragments, one organelle each: membrane, nucleus, mitochondria, ribosomes, Golgi. Do not read the cards — name the job. 'This one is the wall. This one is the library. These are the power plants.'",
+            "fragments": [12.6, 15.4, 18.2, 21.0, 23.8]
+          },
+          {
+            "sceneId": "dna",
+            "startTime": 26,
+            "endTime": 40,
+            "notes": "Four fragments: the ladder, then A-T locks, then G-C locks, then the scale readout. The pairing rule is the punchline — A only ever fits T. If someone asks how it gets copied, the hotspot bottom-right takes you into the replication branch.",
+            "fragments": [28.6, 31.4, 34.2, 37.4],
+            "hotspots": [
+              {
+                "id": "hs-replication",
+                "label": "So how does a cell copy 3 billion pairs?",
+                "target": "replication",
+                "region": { "x": 60.4, "y": 73.7, "w": 35, "h": 17.8 }
+              }
+            ]
+          },
+          {
+            "sceneId": "dogma",
+            "startTime": 40,
+            "endTime": 58,
+            "notes": "The central dogma, one row per step. Fragment 2 runs the polymerase; fragment 3 runs the ribosome and beads the protein chain; fragment 4 folds it. Let each machine finish travelling before you talk over it.",
+            "fragments": [42.4, 46.4, 50.4, 54.6]
+          },
+          {
+            "sceneId": "mitosis",
+            "startTime": 58,
+            "endTime": 74,
+            "notes": "Five fragments = the four phases plus the two daughter cells. Emphasise the checkpoint idea: the cell refuses to advance until every chromosome is attached at the metaphase plate.",
+            "fragments": [60.2, 63.0, 65.8, 68.6, 71.6]
+          },
+          {
+            "sceneId": "photo",
+            "startTime": 74,
+            "endTime": 88,
+            "notes": "Photons stream the whole time; the fragments add the leaf, then the inputs, then the outputs, then the balanced equation. Callback: the oxygen leaving on the right is what the mitochondria on slide 2 burn.",
+            "fragments": [76.2, 79.2, 82.2, 85.4]
+          },
+          {
+            "sceneId": "tree",
+            "startTime": 88,
+            "endTime": 102,
+            "notes": "The tree draws itself from LUCA outward. Land the closing line — the code on slide 1 is the reason this is one tree and not four.",
+            "fragments": [90.2, 93.2, 96.2, 99.4]
+          },
+          {
+            "sceneId": "close",
+            "startTime": 102,
+            "endTime": 112,
+            "notes": "Three count-ups, then the closing claim. Stop talking while the numbers run. Take questions here — the replication branch is one click back on the DNA slide.",
+            "fragments": [104.0, 106.5, 109.0]
+          }
+        ],
+        "slideSequences": [
+          {
+            "id": "replication",
+            "label": "How DNA copies itself",
+            "slides": [
+              {
+                "sceneId": "repl-1",
+            "startTime": 112,
+            "endTime": 122,
+                "notes": "Helicase travels and the fork opens behind it. The speed number is the thing people remember: about a thousand rungs a second.",
+                "fragments": [114.0, 117.0, 120.0]
+              },
+              {
+                "sceneId": "repl-2",
+            "startTime": 122,
+            "endTime": 132,
+                "notes": "Both halves are templates at once. Leading strand runs continuously, lagging strand is stitched backwards in fragments. Then press Back to return to the DNA slide.",
+                "fragments": [124.0, 127.0, 130.0]
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <style>
+      /* ---------- 1. helix ---------- */
+      .split {
+        display: flex;
+        align-items: center;
+        gap: 60px;
+        height: 100%;
+      }
+      .split > .col-text {
+        width: 980px;
+        flex: none;
+      }
+      .split > .col-art {
+        position: relative;
+        flex: 1;
+        height: 100%;
+      }
+      #helix-rig {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 2px;
+        height: 2px;
+      }
+      .rung {
+        position: absolute;
+        left: 0;
+        width: 0;
+        height: 0;
+        will-change: transform, opacity;
+      }
+      .rbar {
+        position: absolute;
+        left: -170px;
+        top: -4px;
+        width: 340px;
+        height: 8px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #4ade80, #38bdf8);
+        transform-origin: 50% 50%;
+        will-change: transform, opacity;
+      }
+      .rnode {
+        position: absolute;
+        left: -17px;
+        top: -17px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        will-change: transform, opacity;
+      }
+      .rnode.a {
+        background: #4ade80;
+        box-shadow: 0 0 22px rgba(74, 222, 128, 0.5);
+      }
+      .rnode.b {
+        background: #38bdf8;
+        box-shadow: 0 0 22px rgba(56, 189, 248, 0.5);
+      }
+      #helix-glow {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 780px;
+        height: 780px;
+        margin: -390px 0 0 -390px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.2), transparent 66%);
+        will-change: transform, opacity;
+      }
+      .letters {
+        display: flex;
+        gap: 20px;
+        margin-top: 44px;
+      }
+      .letter {
+        width: 96px;
+        height: 96px;
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
+        font-size: 52px;
+        font-weight: 800;
+        border: 3px solid;
+        will-change: transform, opacity;
+      }
+      .letter.l-a {
+        color: #4ade80;
+        border-color: rgba(74, 222, 128, 0.55);
+        background: rgba(74, 222, 128, 0.12);
+      }
+      .letter.l-t {
+        color: #fbbf24;
+        border-color: rgba(251, 191, 36, 0.55);
+        background: rgba(251, 191, 36, 0.12);
+      }
+      .letter.l-g {
+        color: #38bdf8;
+        border-color: rgba(56, 189, 248, 0.55);
+        background: rgba(56, 189, 248, 0.12);
+      }
+      .letter.l-c {
+        color: #f472b6;
+        border-color: rgba(244, 114, 182, 0.55);
+        background: rgba(244, 114, 182, 0.12);
+      }
+    </style>
+
     <div
       id="root"
-      data-composition-id="main"
+      data-composition-id="root"
+      data-root="true"
       data-start="0"
-      data-duration="10"
+      data-duration="132"
       data-width="1920"
       data-height="1080"
     >
-      
-      
 
-      <!--
-        Add your clips here. Example:
-        <div id="title" class="clip" data-start="0" data-duration="5" data-track-index="1"
-             style="font-size: 64px; color: #fff; padding: 40px">
-          Hello World
+    <!-- ============ SLIDE 1 · helix ============ -->
+    <div
+      class="scene clip"
+      id="scene-helix"
+      data-composition-id="helix"
+      data-start="0"
+      data-duration="10"
+      data-track-index="1"
+      data-label="One shared code"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="bg" id="helix-bg"></div>
+      <section class="body" id="helix-body">
+        <div class="split">
+          <div class="col-text">
+            <p class="eyebrow" id="helix-eyebrow">Biology · a HyperFrames deck</p>
+            <h1 class="h1 big" id="helix-title">
+              <span class="w">Every</span> <span class="w">living</span> <span class="w">thing</span>
+              <span class="w">runs</span> <span class="w">on</span> <span class="w">the</span>
+              <span class="w">same</span> <span class="w accent">four-letter</span>
+              <span class="w accent">code</span>
+            </h1>
+            <div class="letters" id="helix-letters">
+              <div class="letter l-a">A</div>
+              <div class="letter l-t">T</div>
+              <div class="letter l-g">G</div>
+              <div class="letter l-c">C</div>
+            </div>
+            <p class="lede" id="helix-lede" style="margin-top: 40px">
+              Four molecules, three billion rungs, one inheritance shared by every organism on Earth.
+            </p>
+          </div>
+          <div class="col-art">
+            <div id="helix-glow"></div>
+            <div id="helix-rig"></div>
+          </div>
         </div>
-      -->
+      </section>
+    </div>
+
+    <style>
+      /* ---------- 2. cell ---------- */
+      #cell-dish {
+        position: absolute;
+        left: 40px;
+        top: 4px;
+        width: 700px;
+        height: 700px;
+      }
+      #cell-membrane {
+        position: absolute;
+        left: 30px;
+        top: 30px;
+        width: 640px;
+        height: 640px;
+        border-radius: 50%;
+        border: 6px solid rgba(74, 222, 128, 0.55);
+        background: radial-gradient(circle at 38% 32%, rgba(56, 189, 248, 0.14), rgba(6, 22, 28, 0.9) 68%);
+        box-shadow: 0 0 90px rgba(74, 222, 128, 0.18) inset;
+        will-change: transform, opacity;
+      }
+      #cell-nuc-wrap {
+        position: absolute;
+        left: 350px;
+        top: 300px;
+        width: 0;
+        height: 0;
+        will-change: transform;
+      }
+      #cell-nuc {
+        position: absolute;
+        left: -105px;
+        top: -105px;
+        width: 210px;
+        height: 210px;
+        border-radius: 50%;
+        border: 5px solid rgba(167, 139, 250, 0.75);
+        background: radial-gradient(circle at 40% 36%, rgba(167, 139, 250, 0.42), rgba(76, 46, 130, 0.55));
+        will-change: transform, opacity;
+      }
+      #cell-nucleolus {
+        position: absolute;
+        left: 54px;
+        top: 62px;
+        width: 74px;
+        height: 74px;
+        border-radius: 50%;
+        background: rgba(244, 114, 182, 0.75);
+        filter: blur(1px);
+      }
+      .mito-wrap {
+        position: absolute;
+        width: 0;
+        height: 0;
+        will-change: transform;
+      }
+      .mito {
+        position: absolute;
+        left: -70px;
+        top: -34px;
+        width: 140px;
+        height: 68px;
+        will-change: transform, opacity;
+      }
+      .mito-body {
+        width: 140px;
+        height: 68px;
+        border-radius: 34px;
+        border: 4px solid rgba(251, 191, 36, 0.8);
+        background: rgba(251, 191, 36, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0 12px;
+      }
+      .crista {
+        width: 5px;
+        height: 40px;
+        border-radius: 3px;
+        background: rgba(251, 191, 36, 0.8);
+      }
+      #cell-ribosomes .ribo {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        margin: -8px 0 0 -8px;
+        border-radius: 50%;
+        background: #38bdf8;
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+        will-change: transform;
+      }
+      #cell-golgi {
+        position: absolute;
+        left: 96px;
+        top: 130px;
+        width: 180px;
+        height: 120px;
+        will-change: transform, opacity;
+      }
+      .golgi-arc {
+        position: absolute;
+        left: 0;
+        width: 170px;
+        height: 22px;
+        border-radius: 999px;
+        border: 4px solid rgba(244, 114, 182, 0.8);
+        border-bottom-color: transparent;
+      }
+      #cell-er {
+        position: absolute;
+        left: 0;
+        top: 0;
+        will-change: opacity;
+      }
+      #cell-er path,
+      #ph-leaf path,
+      .tree-edge,
+      #mit-spindle path {
+        stroke-dasharray: 1;
+      }
+      #cell-ring {
+        position: absolute;
+        left: -150px;
+        top: -150px;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        border: 4px dashed rgba(234, 246, 242, 0.75);
+        will-change: transform, opacity;
+      }
+      .cards {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 800px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .cards .card {
+        padding: 18px 26px;
+        will-change: transform, opacity;
+      }
+      .cards .card-name {
+        font-size: 40px;
+      }
+      .cards .card-desc {
+        font-size: 32px;
+        margin-top: 4px;
+      }
+    </style>
+
+    <!-- ============ SLIDE 2 · cell ============ -->
+    <div
+      class="scene clip"
+      id="scene-cell"
+      data-composition-id="cell"
+      data-start="10"
+      data-duration="16"
+      data-track-index="2"
+      data-label="Inside one cell"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="bg" id="cell-bg"></div>
+      <section class="body" id="cell-body">
+        <p class="eyebrow" id="cell-eyebrow">02 · Cell biology</p>
+        <h1 class="h1" id="cell-title">
+          One animal cell runs a <span class="accent">working city</span> inside 20 micrometres
+        </h1>
+        <div class="stage">
+          <div id="cell-dish">
+            <div id="cell-membrane"></div>
+
+            <svg id="cell-er" width="700" height="700" viewBox="0 0 700 700" aria-hidden="true">
+              <path
+                id="cell-er-path"
+                d="M470 210 C 560 250, 560 300, 480 330 C 400 360, 400 410, 490 440 C 570 466, 560 520, 470 545"
+                fill="none"
+                stroke="#38bdf8"
+                stroke-width="7"
+                stroke-linecap="round"
+                opacity="0.85"
+                pathLength="1"
+              />
+              <path
+                id="cell-er-path2"
+                d="M430 190 C 520 232, 522 292, 440 322 C 358 352, 358 404, 452 434"
+                fill="none"
+                stroke="#38bdf8"
+                stroke-width="5"
+                stroke-linecap="round"
+                opacity="0.5"
+                pathLength="1"
+              />
+            </svg>
+
+            <div id="cell-golgi">
+              <div class="golgi-arc" style="top: 0"></div>
+              <div class="golgi-arc" style="top: 26px; left: 10px"></div>
+              <div class="golgi-arc" style="top: 52px; left: 4px"></div>
+              <div class="golgi-arc" style="top: 78px; left: 14px"></div>
+            </div>
+
+            <div id="cell-ribosomes"></div>
+
+            <div class="mito-wrap" id="cell-mito-1" style="left: 168px; top: 486px">
+              <div class="mito" id="cell-mito-1i">
+                <div class="mito-body" style="transform: rotate(-24deg)">
+                  <span class="crista"></span><span class="crista"></span><span class="crista"></span>
+                  <span class="crista"></span>
+                </div>
+              </div>
+            </div>
+            <div class="mito-wrap" id="cell-mito-2" style="left: 528px; top: 210px">
+              <div class="mito" id="cell-mito-2i">
+                <div class="mito-body" style="transform: rotate(19deg)">
+                  <span class="crista"></span><span class="crista"></span><span class="crista"></span>
+                  <span class="crista"></span>
+                </div>
+              </div>
+            </div>
+            <div class="mito-wrap" id="cell-mito-3" style="left: 498px; top: 540px">
+              <div class="mito" id="cell-mito-3i">
+                <div class="mito-body" style="transform: rotate(-9deg)">
+                  <span class="crista"></span><span class="crista"></span><span class="crista"></span>
+                  <span class="crista"></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="cell-nuc-wrap">
+              <div id="cell-nuc"><div id="cell-nucleolus"></div></div>
+            </div>
+
+            <div id="cell-ring"></div>
+          </div>
+
+          <div class="cards" id="cell-cards">
+            <div class="card" id="cell-card-1">
+              <p class="card-name accent">Membrane</p>
+              <p class="card-desc">Decides what gets in and what gets out</p>
+            </div>
+            <div class="card" id="cell-card-2">
+              <p class="card-name accent-v">Nucleus</p>
+              <p class="card-desc">Stores and protects the whole genome</p>
+            </div>
+            <div class="card" id="cell-card-3">
+              <p class="card-name accent-a">Mitochondria</p>
+              <p class="card-desc">Burn sugar into usable chemical energy</p>
+            </div>
+            <div class="card" id="cell-card-4">
+              <p class="card-name accent-c">Ribosomes &amp; ER</p>
+              <p class="card-desc">Read RNA and assemble it into protein</p>
+            </div>
+            <div class="card" id="cell-card-5">
+              <p class="card-name accent-p">Golgi apparatus</p>
+              <p class="card-desc">Folds, labels and ships the finished output</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <style>
+      /* ---------- 3. dna ---------- */
+      #dna-rig {
+        position: absolute;
+        left: 0;
+        top: 20px;
+        width: 1180px;
+        height: 560px;
+        will-change: transform;
+      }
+      .rail {
+        position: absolute;
+        left: 20px;
+        width: 1140px;
+        height: 14px;
+        border-radius: 7px;
+        background: linear-gradient(90deg, rgba(122, 190, 190, 0.35), rgba(122, 190, 190, 0.85));
+        transform-origin: 0% 50%;
+        will-change: transform;
+      }
+      .base {
+        position: absolute;
+        width: 84px;
+        height: 108px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 48px;
+        font-weight: 800;
+        border: 3px solid;
+        will-change: transform, opacity;
+      }
+      .b-a {
+        color: #4ade80;
+        border-color: rgba(74, 222, 128, 0.7);
+        background: rgba(74, 222, 128, 0.14);
+      }
+      .b-t {
+        color: #fbbf24;
+        border-color: rgba(251, 191, 36, 0.7);
+        background: rgba(251, 191, 36, 0.14);
+      }
+      .b-g {
+        color: #38bdf8;
+        border-color: rgba(56, 189, 248, 0.7);
+        background: rgba(56, 189, 248, 0.14);
+      }
+      .b-c {
+        color: #f472b6;
+        border-color: rgba(244, 114, 182, 0.7);
+        background: rgba(244, 114, 182, 0.14);
+      }
+      .bond {
+        position: absolute;
+        width: 84px;
+        height: 64px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        will-change: transform, opacity;
+      }
+      .bond span {
+        display: block;
+        width: 46px;
+        height: 5px;
+        border-radius: 3px;
+        background: rgba(234, 246, 242, 0.8);
+      }
+      #dna-legend {
+        position: absolute;
+        right: 0;
+        top: 40px;
+        width: 452px;
+      }
+      .legend-row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 22px;
+        font-size: 38px;
+        font-weight: 700;
+        will-change: transform, opacity;
+      }
+      .pill {
+        width: 62px;
+        height: 62px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 34px;
+        font-weight: 800;
+        border: 3px solid;
+      }
+      #dna-readout {
+        position: absolute;
+        right: 0;
+        top: 330px;
+        width: 452px;
+      }
+      #dna-count {
+        font-size: 66px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #4ade80;
+      }
+      #dna-prompt {
+        position: absolute;
+        left: 1160px;
+        top: 796px;
+        width: 672px;
+        height: 192px;
+        border-radius: 20px;
+        border: 3px dashed rgba(56, 189, 248, 0.6);
+        background: rgba(8, 30, 42, 0.82);
+        padding: 22px 28px;
+        will-change: transform, opacity;
+      }
+    </style>
+
+    <!-- ============ SLIDE 3 · dna ============ -->
+    <div
+      class="scene clip"
+      id="scene-dna"
+      data-composition-id="dna"
+      data-start="26"
+      data-duration="14"
+      data-track-index="3"
+      data-label="Base pairing"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="bg" id="dna-bg"></div>
+      <section class="body" id="dna-body">
+        <p class="eyebrow" id="dna-eyebrow">03 · Molecular biology</p>
+        <h1 class="h1" id="dna-title">
+          Bases fit together <span class="accent">one way only</span> — A with T, G with C
+        </h1>
+        <div class="stage">
+          <div id="dna-rig">
+            <div class="rail" id="dna-rail-top" style="top: 120px"></div>
+            <div class="rail" id="dna-rail-bottom" style="top: 420px"></div>
+            <div id="dna-rungs"></div>
+          </div>
+
+          <div id="dna-legend">
+            <p class="chip" id="dna-legend-title">Pairing rule</p>
+            <div class="legend-row" id="dna-legend-at">
+              <span class="pill b-a">A</span><span>═</span><span class="pill b-t">T</span>
+              <span style="font-size: 32px; font-weight: 600; color: #9dbdb9">2 bonds</span>
+            </div>
+            <div class="legend-row" id="dna-legend-gc">
+              <span class="pill b-g">G</span><span>≡</span><span class="pill b-c">C</span>
+              <span style="font-size: 32px; font-weight: 600; color: #9dbdb9">3 bonds</span>
+            </div>
+          </div>
+
+          <div id="dna-readout">
+            <p class="num" id="dna-count">0</p>
+            <p class="card-desc" style="font-size: 34px; margin-top: 6px">
+              base pairs in one human genome
+            </p>
+          </div>
+        </div>
+
+        <div id="dna-prompt">
+          <p style="font-size: 34px; font-weight: 700; color: #38bdf8; line-height: 1.24">
+            So how does a cell copy 3 billion pairs?
+          </p>
+          <p style="font-size: 30px; color: #9dbdb9; margin-top: 8px">
+            Click to open the replication branch.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <style>
+      /* ---------- 4. central dogma ---------- */
+      #dogma-rig {
+        position: absolute;
+        inset: 0;
+      }
+      .dg-row-label {
+        position: absolute;
+        left: 0;
+        width: 280px;
+        will-change: transform, opacity;
+      }
+      .dg-row-label .n {
+        font-size: 40px;
+        font-weight: 700;
+      }
+      .dg-row-label .d {
+        font-size: 30px;
+        color: #9dbdb9;
+        margin-top: 4px;
+        line-height: 1.25;
+      }
+      .dg-rail {
+        position: absolute;
+        left: 0;
+        width: 1200px;
+        height: 10px;
+        border-radius: 5px;
+        background: rgba(122, 190, 190, 0.7);
+        transform-origin: 0% 50%;
+        will-change: transform;
+      }
+      .dg-tick {
+        position: absolute;
+        top: 10px;
+        width: 8px;
+        height: 96px;
+        border-radius: 4px;
+        will-change: transform, opacity;
+      }
+      #dg-rna-bar {
+        position: absolute;
+        left: 0;
+        top: 62px;
+        width: 1200px;
+        height: 22px;
+        border-radius: 11px;
+        background: linear-gradient(90deg, #f472b6, #fbbf24);
+        transform-origin: 0% 50%;
+        will-change: transform;
+      }
+      #dg-poly {
+        position: absolute;
+        left: 0;
+        top: 22px;
+        width: 104px;
+        height: 104px;
+        border-radius: 30px;
+        border: 4px solid rgba(244, 114, 182, 0.9);
+        background: rgba(244, 114, 182, 0.2);
+        display: grid;
+        place-items: center;
+        font-size: 26px;
+        font-weight: 700;
+        color: #f472b6;
+        text-align: center;
+        line-height: 1.1;
+        will-change: transform, opacity;
+      }
+      #dg-mrna {
+        position: absolute;
+        left: 0;
+        top: 200px;
+        width: 1200px;
+        height: 18px;
+        border-radius: 9px;
+        background: linear-gradient(90deg, #fbbf24, #f472b6);
+        transform-origin: 0% 50%;
+        will-change: transform;
+      }
+      .dg-codon {
+        position: absolute;
+        top: 224px;
+        width: 26px;
+        height: 14px;
+        border-radius: 4px;
+        background: rgba(251, 191, 36, 0.55);
+      }
+      #dg-ribo {
+        position: absolute;
+        left: 0;
+        top: 130px;
+        width: 128px;
+        height: 132px;
+        will-change: transform, opacity;
+      }
+      #dg-ribo .big {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 128px;
+        height: 72px;
+        border-radius: 50%;
+        border: 4px solid rgba(56, 189, 248, 0.9);
+        background: rgba(56, 189, 248, 0.2);
+      }
+      #dg-ribo .small {
+        position: absolute;
+        left: 16px;
+        top: 86px;
+        width: 96px;
+        height: 46px;
+        border-radius: 50%;
+        border: 4px solid rgba(56, 189, 248, 0.9);
+        background: rgba(56, 189, 248, 0.12);
+      }
+      #dg-chain {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1200px;
+        height: 140px;
+        will-change: transform, opacity;
+      }
+      .dg-bead {
+        position: absolute;
+        top: 64px;
+        width: 56px;
+        height: 56px;
+        margin-left: -28px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 32%, #a78bfa, #6d4bd6);
+        box-shadow: 0 0 18px rgba(167, 139, 250, 0.55);
+        will-change: transform, opacity;
+      }
+      .dg-link {
+        position: absolute;
+        top: 89px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(167, 139, 250, 0.65);
+        transform-origin: 0% 50%;
+        will-change: transform;
+      }
+      #dg-folded {
+        position: absolute;
+        left: 920px;
+        top: 0;
+        width: 200px;
+        height: 200px;
+        border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%;
+        background: radial-gradient(circle at 34% 30%, rgba(167, 139, 250, 0.95), rgba(88, 52, 170, 0.85));
+        box-shadow: 0 0 60px rgba(167, 139, 250, 0.4);
+        display: grid;
+        place-items: center;
+        font-size: 34px;
+        font-weight: 700;
+        will-change: transform, opacity;
+      }
+      .dg-arrow {
+        position: absolute;
+        left: 130px;
+        width: 8px;
+        height: 66px;
+        border-radius: 4px;
+        background: rgba(122, 190, 190, 0.5);
+        will-change: transform, opacity;
+      }
+      .dg-arrow::after {
+        content: "";
+        position: absolute;
+        left: -13px;
+        bottom: -6px;
+        border-left: 17px solid transparent;
+        border-right: 17px solid transparent;
+        border-top: 22px solid rgba(122, 190, 190, 0.5);
+      }
+    </style>
+
+    <!-- ============ SLIDE 4 · central dogma ============ -->
+    <div
+      class="scene clip"
+      id="scene-dogma"
+      data-composition-id="dogma"
+      data-start="40"
+      data-duration="18"
+      data-track-index="4"
+      data-label="The central dogma"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="bg" id="dogma-bg"></div>
+      <section class="body" id="dogma-body">
+        <p class="eyebrow" id="dogma-eyebrow">04 · The central dogma</p>
+        <h1 class="h1" id="dogma-title">
+          DNA is transcribed into <span class="accent-p">RNA</span>, and RNA is translated into
+          <span class="accent-v">protein</span>
+        </h1>
+        <div class="stage">
+          <div id="dogma-rig">
+            <div class="dg-row-label" id="dg-label-1" style="top: 8px">
+              <p class="n accent">DNA</p>
+              <p class="d">The stored template</p>
+            </div>
+            <div id="dg-dna" style="position: absolute; left: 300px; top: 0; width: 1200px; height: 130px">
+              <div class="dg-rail" id="dg-dna-rail-a" style="top: 0"></div>
+              <div class="dg-rail" id="dg-dna-rail-b" style="top: 106px"></div>
+              <div id="dg-dna-ticks"></div>
+            </div>
+
+            <div class="dg-arrow" id="dg-arrow-1" style="top: 126px"></div>
+
+            <div class="dg-row-label" id="dg-label-2" style="top: 216px">
+              <p class="n accent-p">Transcription</p>
+              <p class="d">Polymerase reads and copies</p>
+            </div>
+            <div
+              id="dg-rna-track"
+              style="position: absolute; left: 300px; top: 206px; width: 1200px; height: 132px"
+            >
+              <div id="dg-rna-bar"></div>
+              <div id="dg-poly"><span style="display:block">RNA</span><span style="display:block">pol</span></div>
+            </div>
+
+            <div class="dg-arrow" id="dg-arrow-2" style="top: 344px"></div>
+
+            <div class="dg-row-label" id="dg-label-3" style="top: 470px">
+              <p class="n accent-c">Translation</p>
+              <p class="d">Ribosome builds the chain</p>
+            </div>
+            <div
+              id="dg-prot-track"
+              style="position: absolute; left: 300px; top: 424px; width: 1200px; height: 270px"
+            >
+              <div id="dg-chain"></div>
+              <div id="dg-folded">folded</div>
+              <div id="dg-mrna"></div>
+              <div id="dg-codons"></div>
+              <div id="dg-ribo"><span class="big"></span><span class="small"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <style>
+      /* ---------- 5. mitosis ---------- */
+      #mit-arena {
+        position: absolute;
+        left: 296px;
+        top: 0;
+        width: 1120px;
+        height: 540px;
+      }
+      .mit-cell {
+        position: absolute;
+        border-radius: 50%;
+        border: 6px solid rgba(74, 222, 128, 0.5);
+        background: radial-gradient(circle at 40% 34%, rgba(56, 189, 248, 0.12), rgba(6, 22, 28, 0.88) 70%);
+        will-change: transform, opacity;
+      }
+      #mit-mother {
+        left: 300px;
+        top: 0;
+        width: 520px;
+        height: 520px;
+      }
+      .mit-daughter {
+        top: 70px;
+        width: 380px;
+        height: 380px;
+      }
+      #mit-d-left {
+        left: 220px;
+      }
+      #mit-d-right {
+        left: 520px;
+      }
+      #mit-spindle {
+        position: absolute;
+        left: 0;
+        top: 0;
+        will-change: opacity;
+      }
+      .mit-pole {
+        position: absolute;
+        top: 242px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(234, 246, 242, 0.85);
+        box-shadow: 0 0 24px rgba(234, 246, 242, 0.5);
+        will-change: transform, opacity;
+      }
+      .chrom {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+        will-change: transform, opacity;
+      }
+      .chromatid {
+        position: absolute;
+        left: -13px;
+        top: -52px;
+        width: 26px;
+        height: 104px;
+        border-radius: 13px;
+        will-change: transform;
+      }
+      .chromatid .tilt {
+        width: 26px;
+        height: 104px;
+        border-radius: 13px;
+      }
+      .mit-chips {
+        position: absolute;
+        left: 0;
+        top: 560px;
+        width: 1712px;
+        display: flex;
+        gap: 24px;
+      }
+      .mit-chip {
+        flex: 1;
+        border-radius: 18px;
+        border: 3px solid rgba(122, 190, 190, 0.22);
+        background: rgba(8, 24, 32, 0.7);
+        padding: 18px 24px;
+        will-change: transform, opacity;
+      }
+      .mit-chip .n {
+        font-size: 38px;
+        font-weight: 700;
+      }
+      .mit-chip .d {
+        font-size: 30px;
+        color: #9dbdb9;
+        margin-top: 4px;
+      }
+    </style>
+
+    <!-- ============ SLIDE 5 · mitosis ============ -->
+    <div
+      class="scene clip"
+      id="scene-mitosis"
+      data-composition-id="mitosis"
+      data-start="58"
+      data-duration="16"
+      data-track-index="5"
+      data-label="Mitosis"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="bg" id="mit-bg"></div>
+      <section class="body" id="mit-body">
+        <p class="eyebrow" id="mit-eyebrow">05 · Cell division</p>
+        <h1 class="h1" id="mit-title">
+          One cell becomes two through <span class="accent">four checkpointed phases</span>
+        </h1>
+        <div class="stage">
+          <div id="mit-arena">
+            <div class="mit-cell" id="mit-mother"></div>
+            <div class="mit-cell mit-daughter" id="mit-d-left"></div>
+            <div class="mit-cell mit-daughter" id="mit-d-right"></div>
+
+            <svg id="mit-spindle" width="1120" height="540" viewBox="0 0 1120 540" aria-hidden="true"></svg>
+
+            <div class="mit-pole" id="mit-pole-l" style="left: 182px"></div>
+            <div class="mit-pole" id="mit-pole-r" style="left: 902px"></div>
+
+            <div id="mit-chroms"></div>
+          </div>
+
+          <div class="mit-chips">
+            <div class="mit-chip" id="mit-chip-1">
+              <p class="n accent">Prophase</p>
+              <p class="d">Chromatin condenses</p>
+            </div>
+            <div class="mit-chip" id="mit-chip-2">
+              <p class="n accent-c">Metaphase</p>
+              <p class="d">Pairs align mid-cell</p>
+            </div>
+            <div class="mit-chip" id="mit-chip-3">
+              <p class="n accent-a">Anaphase</p>
+              <p class="d">Sister chromatids split</p>
+            </div>
+            <div class="mit-chip" id="mit-chip-4">
+              <p class="n accent-p">Telophase</p>
+              <p class="d">Two nuclei re-form</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <style>
+      /* ---------- 6. photosynthesis ---------- */
+      #ph-sun {
+        position: absolute;
+        left: 150px;
+        top: 120px;
+        width: 0;
+        height: 0;
+        will-change: transform, opacity;
+      }
+      #ph-sun-core {
+        position: absolute;
+        left: -76px;
+        top: -76px;
+        width: 152px;
+        height: 152px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 38% 34%, #fde68a, #f59e0b 70%);
+        box-shadow: 0 0 70px rgba(251, 191, 36, 0.55);
+      }
+      #ph-rays {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+        will-change: transform;
+      }
+      .ph-ray {
+        position: absolute;
+        left: -4px;
+        top: -128px;
+        width: 8px;
+        height: 44px;
+        border-radius: 4px;
+        background: rgba(251, 191, 36, 0.8);
+        transform-origin: 50% 128px;
+      }
+      #ph-photons,
+      #ph-bubbles {
+        position: absolute;
+        inset: 0;
+      }
+      .photon {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 18px;
+        height: 18px;
+        margin: -9px 0 0 -9px;
+        border-radius: 50%;
+        background: #fde68a;
+        box-shadow: 0 0 16px rgba(253, 230, 138, 0.9);
+        will-change: transform, opacity;
+      }
+      #ph-leaf {
+        position: absolute;
+        left: 540px;
+        top: 60px;
+        will-change: transform, opacity;
+      }
+      #ph-chloro {
+        position: absolute;
+        left: 660px;
+        top: 200px;
+        width: 400px;
+        height: 250px;
+        border-radius: 50%;
+        border: 5px solid rgba(74, 222, 128, 0.85);
+        background: radial-gradient(circle at 36% 32%, rgba(74, 222, 128, 0.4), rgba(12, 60, 40, 0.9));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        will-change: transform, opacity;
+      }
+      .thylakoid {
+        width: 44px;
+        height: 118px;
+        border-radius: 12px;
+        background: repeating-linear-gradient(
+          180deg,
+          rgba(22, 101, 60, 0.95) 0 12px,
+          rgba(74, 222, 128, 0.8) 12px 20px
+        );
+        will-change: transform;
+      }
+      .ph-token {
+        position: absolute;
+        padding: 16px 28px;
+        border-radius: 16px;
+        font-size: 40px;
+        font-weight: 700;
+        border: 3px solid;
+        will-change: transform, opacity;
+      }
+      .t-in {
+        color: #38bdf8;
+        border-color: rgba(56, 189, 248, 0.7);
+        background: rgba(56, 189, 248, 0.14);
+      }
+      .t-out {
+        color: #fbbf24;
+        border-color: rgba(251, 191, 36, 0.7);
+        background: rgba(251, 191, 36, 0.14);
+      }
+      #ph-sugar {
+        position: absolute;
+        left: 1320px;
+        top: 180px;
+        width: 220px;
+        height: 220px;
+        will-change: transform, opacity;
+      }
+      .bubble {
+        position: absolute;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 3px solid rgba(147, 220, 255, 0.9);
+        background: rgba(147, 220, 255, 0.18);
+        will-change: transform, opacity;
+      }
+      #ph-out-label {
+        position: absolute;
+        left: 1150px;
+        top: 548px;
+        font-size: 34px;
+        font-weight: 600;
+        color: #93dcff;
+        will-change: transform, opacity;
+      }
+      #ph-eq {
+        position: absolute;
+        left: 0;
+        top: 618px;
+        width: 1712px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+      }
+      .eq-tok {
+        font-size: 44px;
+        font-weight: 700;
+        padding: 12px 20px;
+        border-radius: 14px;
+        will-change: transform, opacity;
+      }
+      .eq-op {
+        font-size: 44px;
+        font-weight: 700;
+        color: #9dbdb9;
+        will-change: transform, opacity;
+      }
+    </style>
+
+    <!-- ============ SLIDE 6 · photosynthesis ============ -->
+    <div
+      class="scene clip"
+      id="scene-photo"
+      data-composition-id="photo"
+      data-start="74"
+      data-duration="14"
+      data-track-index="6"
+      data-label="Photosynthesis"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="bg" id="ph-bg"></div>
+      <section class="body" id="ph-body">
+        <p class="eyebrow" id="ph-eyebrow">06 · Energy</p>
+        <h1 class="h1" id="ph-title">
+          A leaf turns <span class="accent-a">photons</span>, water and CO₂ into
+          <span class="accent">sugar</span>
+        </h1>
+        <div class="stage">
+          <div id="ph-photons"></div>
+
+          <div id="ph-sun">
+            <div id="ph-rays"></div>
+            <div id="ph-sun-core"></div>
+          </div>
+
+          <svg id="ph-leaf" width="620" height="460" viewBox="0 0 620 460" aria-hidden="true">
+            <path
+              id="ph-leaf-path"
+              d="M40 400 C 60 150, 260 20, 580 40 C 590 330, 380 440, 40 400 Z"
+              fill="rgba(34,120,78,0.28)"
+              stroke="rgba(74,222,128,0.65)"
+              stroke-width="6"
+              pathLength="1"
+            />
+            <path
+              id="ph-leaf-vein"
+              d="M40 400 C 220 330, 400 200, 578 44"
+              fill="none"
+              stroke="rgba(74,222,128,0.6)"
+              stroke-width="6"
+              stroke-linecap="round"
+              pathLength="1"
+            />
+          </svg>
+
+          <div id="ph-chloro">
+            <span class="thylakoid" id="ph-th-1"></span>
+            <span class="thylakoid" id="ph-th-2"></span>
+            <span class="thylakoid" id="ph-th-3"></span>
+            <span class="thylakoid" id="ph-th-4"></span>
+          </div>
+
+          <div class="ph-token t-in" id="ph-in-co2" style="left: 120px; top: 400px">6 CO₂</div>
+          <div class="ph-token t-in" id="ph-in-h2o" style="left: 120px; top: 500px">6 H₂O</div>
+
+          <svg id="ph-sugar" width="220" height="220" viewBox="0 0 220 220" aria-hidden="true">
+            <polygon
+              points="110,14 190,58 190,148 110,192 30,148 30,58"
+              fill="rgba(74,222,128,0.22)"
+              stroke="#4ade80"
+              stroke-width="6"
+            />
+            <text
+              x="110"
+              y="122"
+              text-anchor="middle"
+              font-size="34"
+              font-weight="700"
+              fill="#eaf6f2"
+              font-family="system-ui, sans-serif"
+            >
+              sugar
+            </text>
+          </svg>
+
+          <div id="ph-bubbles"></div>
+          <p id="ph-out-label">oxygen released</p>
+
+          <div id="ph-eq">
+            <span class="eq-tok t-in" id="eq-1">6 CO₂</span>
+            <span class="eq-op" id="eq-2">+</span>
+            <span class="eq-tok t-in" id="eq-3">6 H₂O</span>
+            <span class="eq-op" id="eq-4">+</span>
+            <span class="eq-tok" id="eq-5" style="color: #fde68a; background: rgba(251, 191, 36, 0.16)">
+              light
+            </span>
+            <span class="eq-op" id="eq-6">→</span>
+            <span class="eq-tok" id="eq-7" style="color: #4ade80; background: rgba(74, 222, 128, 0.16)">
+              C₆H₁₂O₆
+            </span>
+            <span class="eq-op" id="eq-8">+</span>
+            <span class="eq-tok t-out" id="eq-9">6 O₂</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <style>
+      /* ---------- 7. tree of life ---------- */
+      #tree-svg {
+        position: absolute;
+        left: 24px;
+        top: 0;
+        will-change: opacity;
+      }
+      .tree-edge {
+        fill: none;
+        stroke-width: 7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        will-change: stroke-dashoffset;
+      }
+      .tree-node {
+        transform-box: fill-box;
+        transform-origin: 50% 50%;
+        will-change: transform, opacity;
+      }
+      .tree-label {
+        font-family: system-ui, sans-serif;
+        font-size: 34px;
+        font-weight: 700;
+        will-change: opacity;
+      }
+      #tree-axis {
+        position: absolute;
+        left: 24px;
+        top: 652px;
+        width: 1300px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 30px;
+        color: #6f918f;
+        letter-spacing: 0.06em;
+      }
+      #tree-note {
+        position: absolute;
+        right: 0;
+        top: 250px;
+        width: 344px;
+      }
+    </style>
+
+    <!-- ============ SLIDE 7 · tree of life ============ -->
+    <div
+      class="scene clip"
+      id="scene-tree"
+      data-composition-id="tree"
+      data-start="88"
+      data-duration="14"
+      data-track-index="7"
+      data-label="Tree of life"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="bg" id="tree-bg"></div>
+      <section class="body" id="tree-body">
+        <p class="eyebrow" id="tree-eyebrow">07 · Evolution</p>
+        <h1 class="h1" id="tree-title">
+          Every species alive today descends from <span class="accent">one ancestor</span>
+        </h1>
+        <div class="stage">
+          <svg id="tree-svg" width="1300" height="638" viewBox="0 0 1100 540" aria-hidden="true">
+            <path class="tree-edge" id="tr-e1" stroke="#7abebe" d="M40 250 H190" pathLength="1" />
+            <path class="tree-edge" id="tr-e2" stroke="#38bdf8" d="M190 250 V70 H430" pathLength="1" />
+            <path class="tree-edge" id="tr-e3" stroke="#a78bfa" d="M190 250 V390 H320" pathLength="1" />
+            <path class="tree-edge" id="tr-e4" stroke="#a78bfa" d="M320 390 V310 H600" pathLength="1" />
+            <path class="tree-edge" id="tr-e5" stroke="#4ade80" d="M320 390 V450 H460" pathLength="1" />
+            <path class="tree-edge" id="tr-e6" stroke="#4ade80" d="M460 450 V400 H790" pathLength="1" />
+            <path class="tree-edge" id="tr-e7" stroke="#fbbf24" d="M460 450 H790" pathLength="1" />
+            <path class="tree-edge" id="tr-e8" stroke="#f472b6" d="M460 450 V500 H790" pathLength="1" />
+
+            <circle class="tree-node" id="tr-n0" cx="40" cy="250" r="15" fill="#eaf6f2" />
+            <circle class="tree-node" id="tr-n1" cx="190" cy="250" r="11" fill="#7abebe" />
+            <circle class="tree-node" id="tr-n2" cx="320" cy="390" r="11" fill="#a78bfa" />
+            <circle class="tree-node" id="tr-n3" cx="460" cy="450" r="11" fill="#4ade80" />
+
+            <text class="tree-label" id="tr-l0" x="14" y="216" fill="#eaf6f2">LUCA</text>
+            <text class="tree-label" id="tr-l1" x="446" y="82" fill="#38bdf8">Bacteria</text>
+            <text class="tree-label" id="tr-l2" x="616" y="322" fill="#a78bfa">Archaea</text>
+            <text class="tree-label" id="tr-l3" x="806" y="412" fill="#4ade80">Plants</text>
+            <text class="tree-label" id="tr-l4" x="806" y="462" fill="#fbbf24">Fungi</text>
+            <text class="tree-label" id="tr-l5" x="806" y="512" fill="#f472b6">Animals</text>
+          </svg>
+
+          <div id="tree-axis">
+            <span id="tr-ax-1">≈ 4.0 billion years ago</span>
+            <span id="tr-ax-2">2.0 billion</span>
+            <span id="tr-ax-3">1.0 billion</span>
+            <span id="tr-ax-4">today</span>
+          </div>
+
+          <div id="tree-note">
+            <p class="chip" id="tree-note-chip">One code</p>
+            <p class="card-desc" style="font-size: 34px; margin-top: 18px">
+              The same four bases run every branch — which is why this is one tree and not four.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <style>
+      /* ---------- 8. close ---------- */
+      #close-stats {
+        position: absolute;
+        left: 0;
+        top: 60px;
+        width: 1712px;
+        display: flex;
+        gap: 32px;
+      }
+      .stat {
+        flex: 1;
+        border-radius: 24px;
+        border: 3px solid rgba(122, 190, 190, 0.22);
+        background: rgba(8, 24, 32, 0.7);
+        padding: 40px 36px;
+        will-change: transform, opacity;
+      }
+      .stat .v {
+        font-size: 88px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .stat .u {
+        font-size: 36px;
+        font-weight: 600;
+        color: #9dbdb9;
+        margin-top: 14px;
+      }
+      .stat .d {
+        font-size: 32px;
+        color: #6f918f;
+        margin-top: 10px;
+        line-height: 1.3;
+      }
+      #close-line {
+        position: absolute;
+        left: 0;
+        top: 400px;
+        width: 1300px;
+        font-size: 58px;
+        font-weight: 700;
+        line-height: 1.24;
+        will-change: transform, opacity;
+      }
+      #close-helix {
+        position: absolute;
+        left: 1516px;
+        top: 545px;
+        width: 0;
+        height: 0;
+      }
+      .close-dot {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        margin: -7px 0 0 -7px;
+        border-radius: 50%;
+        background: rgba(122, 190, 190, 0.7);
+        will-change: transform, opacity;
+      }
+    </style>
+
+    <!-- ============ SLIDE 8 · close ============ -->
+    <div
+      class="scene clip"
+      id="scene-close"
+      data-composition-id="close"
+      data-start="102"
+      data-duration="10"
+      data-track-index="8"
+      data-label="One system, seven scales"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="bg" id="close-bg"></div>
+      <section class="body" id="close-body">
+        <p class="eyebrow" id="close-eyebrow">08 · Where that leaves us</p>
+        <h1 class="h1" id="close-title">
+          One instruction set, running at <span class="accent">every scale at once</span>
+        </h1>
+        <div class="stage">
+          <div id="close-helix"></div>
+          <div id="close-stats">
+            <div class="stat" id="close-stat-1">
+              <p class="v num accent" id="close-v-1">0</p>
+              <p class="u">trillion cells</p>
+              <p class="d">in one adult human body, all from a single fertilised egg</p>
+            </div>
+            <div class="stat" id="close-stat-2">
+              <p class="v num accent-c" id="close-v-2">0</p>
+              <p class="u">billion base pairs</p>
+              <p class="d">copied, letter for letter, every time one divides</p>
+            </div>
+            <div class="stat" id="close-stat-3">
+              <p class="v num accent-a" id="close-v-3">0</p>
+              <p class="u">million species</p>
+              <p class="d">estimated alive today, every one of them related</p>
+            </div>
+          </div>
+          <p id="close-line">
+            Four letters, four billion years of iteration,
+            <span class="accent-v">one continuous experiment</span> still running.
+          </p>
+        </div>
+        <p class="hint" id="close-hint">← → to navigate · P for presenter mode</p>
+      </section>
+    </div>
+
+    <style>
+      /* ---------- branch: replication ---------- */
+      .br-tag {
+        display: inline-block;
+        align-self: flex-start;
+        padding: 6px 18px;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.16);
+        border: 2px solid rgba(56, 189, 248, 0.5);
+        color: #38bdf8;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      #rp-rig {
+        position: absolute;
+        left: 120px;
+        top: 10px;
+        width: 1420px;
+        height: 460px;
+      }
+      .rp-node {
+        position: absolute;
+        width: 52px;
+        height: 52px;
+        margin: -26px 0 0 -26px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 30px;
+        font-weight: 800;
+        border: 3px solid;
+        will-change: transform, opacity;
+      }
+      .rp-new {
+        border-style: dashed;
+      }
+      .rp-bond {
+        position: absolute;
+        width: 6px;
+        height: 60px;
+        margin: -30px 0 0 -3px;
+        border-radius: 3px;
+        background: rgba(234, 246, 242, 0.6);
+        transform-origin: 50% 50%;
+        will-change: transform, opacity;
+      }
+      #rp-helicase {
+        position: absolute;
+        left: 0;
+        top: 160px;
+        width: 96px;
+        height: 140px;
+        will-change: transform, opacity;
+      }
+      #rp-helicase .wedge {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+        border-top: 70px solid transparent;
+        border-bottom: 70px solid transparent;
+        border-left: 96px solid rgba(244, 114, 182, 0.85);
+      }
+      #rp-helicase .tag {
+        position: absolute;
+        left: -22px;
+        top: 240px;
+        width: 140px;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        color: #f472b6;
+      }
+      #rp-readout,
+      #rp2-readout {
+        position: absolute;
+        left: 0;
+        top: 508px;
+        width: 1712px;
+        display: flex;
+        gap: 28px;
+      }
+      .rp-card {
+        flex: 1;
+        border-radius: 20px;
+        border: 3px solid rgba(122, 190, 190, 0.22);
+        background: rgba(8, 24, 32, 0.72);
+        padding: 24px 30px;
+        will-change: transform, opacity;
+      }
+      .rp-card .n {
+        font-size: 44px;
+        font-weight: 800;
+      }
+      .rp-card .d {
+        font-size: 32px;
+        color: #9dbdb9;
+        margin-top: 6px;
+        line-height: 1.28;
+      }
+      #rp2-rig {
+        position: absolute;
+        left: 120px;
+        top: 0;
+        width: 1420px;
+        height: 545px;
+      }
+      .rp2-rail {
+        position: absolute;
+        left: 0;
+        width: 1360px;
+        height: 10px;
+        border-radius: 5px;
+        background: rgba(122, 190, 190, 0.6);
+        transform-origin: 0% 50%;
+        will-change: transform;
+      }
+      .rp2-strandlabel {
+        position: absolute;
+        font-size: 34px;
+        font-weight: 700;
+        will-change: transform, opacity;
+      }
+    </style>
+
+    <!-- ============ BRANCH 1 · repl-1 ============ -->
+    <div
+      class="scene clip"
+      id="scene-repl-1"
+      data-composition-id="repl-1"
+      data-start="112"
+      data-duration="10"
+      data-track-index="9"
+      data-label="Helicase unzips"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="bg" id="rp1-bg"></div>
+      <section class="body" id="rp1-body">
+        <p class="br-tag" id="rp1-tag">Branch · replication 1 of 2</p>
+        <h1 class="h1" id="rp1-title" style="margin-top: 14px">
+          Helicase unzips the helix at about
+          <span class="accent-p">1,000 base pairs a second</span>
+        </h1>
+        <div class="stage">
+          <div id="rp-rig">
+            <div id="rp-rungs"></div>
+            <div id="rp-helicase">
+              <span class="wedge"></span>
+              <span class="tag">helicase</span>
+            </div>
+          </div>
+          <div id="rp-readout">
+            <div class="rp-card" id="rp1-card-1">
+              <p class="n accent-p">Unzip</p>
+              <p class="d">Hydrogen bonds between the pairs are broken, not the backbones</p>
+            </div>
+            <div class="rp-card" id="rp1-card-2">
+              <p class="n accent-c">Two templates</p>
+              <p class="d">Each exposed strand still carries the complete sequence</p>
+            </div>
+            <div class="rp-card" id="rp1-card-3">
+              <p class="n accent">Zero loss</p>
+              <p class="d">Because A only pairs T, either half rebuilds the other exactly</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ BRANCH 2 · repl-2 ============ -->
+    <div
+      class="scene clip"
+      id="scene-repl-2"
+      data-composition-id="repl-2"
+      data-start="122"
+      data-duration="10"
+      data-track-index="10"
+      data-label="Each strand is a template"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="bg" id="rp2-bg"></div>
+      <section class="body" id="rp2-body">
+        <p class="br-tag" id="rp2-tag">Branch · replication 2 of 2</p>
+        <h1 class="h1" id="rp2-title" style="margin-top: 14px">
+          Each separated strand becomes the <span class="accent">template for its own copy</span>
+        </h1>
+        <div class="stage">
+          <div id="rp2-rig">
+            <div class="rp2-rail" id="rp2-rail-top" style="top: 150px"></div>
+            <div class="rp2-rail" id="rp2-rail-bottom" style="top: 380px"></div>
+            <div id="rp2-top"></div>
+            <div id="rp2-bottom"></div>
+            <p class="rp2-strandlabel accent-c" id="rp2-label-top" style="left: 0; top: 40px">
+              Leading strand · built continuously
+            </p>
+            <p class="rp2-strandlabel accent-a" id="rp2-label-bottom" style="left: 0; top: 452px">
+              Lagging strand · stitched in short fragments
+            </p>
+          </div>
+          <div id="rp2-readout" style="top: 556px">
+            <div class="rp-card" id="rp2-card-1">
+              <p class="n accent">Two identical helices</p>
+              <p class="d">
+                Every daughter cell inherits one original strand and one freshly built partner
+              </p>
+            </div>
+          </div>
+        </div>
+        <p class="hint" id="rp2-hint">Press Back to return to the main deck</p>
+      </section>
+    </div>
     </div>
 
     <script>
       window.__timelines = window.__timelines || {};
-      const tl = gsap.timeline({ paused: true });
-      // Example: tl.from("#title", { opacity: 0, y: -50, duration: 1 }, 0);
-      window.__timelines["main"] = tl;
+      (function () {
+        var el = function (id) {
+          return document.getElementById(id);
+        };
+        var mk = function (tag, cls) {
+          var n = document.createElement(tag);
+          if (cls) n.className = cls;
+          return n;
+        };
+        /* deterministic index-seeded pseudo-random — never Math.random */
+        var hash = function (i) {
+          var s = Math.sin(i * 127.1 + 11.7) * 43758.5453;
+          return s - Math.floor(s);
+        };
+        var clamp = function (v, a, b) {
+          return v < a ? a : v > b ? b : v;
+        };
+        var smooth = function (t) {
+          return t * t * (3 - 2 * t);
+        };
+        var comma = function (n) {
+          var s = String(n),
+            out = "",
+            c = 0;
+          for (var i = s.length - 1; i >= 0; i--) {
+            out = s[i] + out;
+            if (++c % 3 === 0 && i > 0) out = "," + out;
+          }
+          return out;
+        };
+        var oneDec = function (n) {
+          return (Math.round(n * 10) / 10).toFixed(1);
+        };
+        /* One paused master timeline drives the whole deck; every tween below is
+           positioned in absolute deck time. Each scene routes its calls through
+           this shim so the per-scene code stays self-contained. */
+        var MASTER = gsap.timeline({ paused: true });
+        var mkScene = function () {
+          return {
+            to: function (target, vars, at) {
+              MASTER.to(target, vars, at);
+              return this;
+            },
+            fromTo: function (target, from, vars, at) {
+              MASTER.fromTo(target, from, vars, at);
+              return this;
+            }
+          };
+        };
+
+        /* Scene gating. Under the full engine the scene `.clip` elements are
+           shown and hidden by the framework; the bare slideshow player has no
+           clip machinery, so the deck also hard-gates each scene's own
+           (non-clip) children on the master timeline. Zero-duration autoAlpha
+           sets at exact scene boundaries — deterministic under any seek, and
+           consistent with the clip windows either way. Built before any scene
+           adds its tweens so the ordering at t=0 is correct. */
+        var GATES = [
+          ["helix", 0, 10], ["cell", 10, 26], ["dna", 26, 40], ["dogma", 40, 58],
+          ["mit", 58, 74], ["ph", 74, 88], ["tree", 88, 102], ["close", 102, 112],
+          ["rp1", 112, 122], ["rp2", 122, 132]
+        ];
+        var gateEls = function (g) {
+          return ["#" + g[0] + "-bg", "#" + g[0] + "-body"];
+        };
+        for (var gi = 0; gi < GATES.length; gi++) {
+          MASTER.set(gateEls(GATES[gi]), { autoAlpha: 0 }, 0);
+        }
+        for (var gj = 0; gj < GATES.length; gj++) {
+          MASTER.set(gateEls(GATES[gj]), { autoAlpha: 1 }, GATES[gj][1]);
+          MASTER.set(gateEls(GATES[gj]), { autoAlpha: 0 }, GATES[gj][2]);
+        }
+        var COMP = { A: "T", T: "A", G: "C", C: "G" };
+        var BCLS = { A: "b-a", T: "b-t", G: "b-g", C: "b-c" };
+
+        /* =====================================================
+           SLIDE 1 · helix  [0, 10]
+           ===================================================== */
+        (function () {
+          var rig = el("helix-rig");
+          var N = 22,
+            R = 172,
+            GAP = 27,
+            SPIN = 0.44;
+          var rungs = [],
+            na = [],
+            nb = [],
+            bars = [];
+          for (var i = 0; i < N; i++) {
+            var r = mk("div", "rung");
+            r.id = "hx-r" + i;
+            r.style.top = i * GAP - ((N - 1) * GAP) / 2 + "px";
+            var bar = mk("div", "rbar");
+            bar.id = "hx-bar" + i;
+            var a = mk("div", "rnode a");
+            a.id = "hx-a" + i;
+            var b = mk("div", "rnode b");
+            b.id = "hx-b" + i;
+            r.appendChild(bar);
+            r.appendChild(a);
+            r.appendChild(b);
+            rig.appendChild(r);
+            rungs.push(r);
+            bars.push(bar);
+            na.push(a);
+            nb.push(b);
+          }
+          var d = { v: 0 };
+          var paint = function () {
+            var p = d.v;
+            for (var i = 0; i < N; i++) {
+              var ph = i * SPIN + p * Math.PI * 2 * 2.1;
+              var s = Math.sin(ph),
+                c = Math.cos(ph);
+              var front = (c + 1) / 2;
+              gsap.set(na[i], { x: s * R, scale: 0.55 + 0.45 * front, opacity: 0.32 + 0.68 * front });
+              gsap.set(nb[i], {
+                x: -s * R,
+                scale: 0.55 + 0.45 * (1 - front),
+                opacity: 0.32 + 0.68 * (1 - front)
+              });
+              gsap.set(bars[i], {
+                scaleX: Math.max(0.04, Math.abs(s)),
+                opacity: 0.14 + 0.36 * Math.abs(s)
+              });
+            }
+          };
+          var tl = mkScene();
+          tl.to(d, { v: 1, duration: 10, ease: "none", onUpdate: paint }, 0);
+          tl.fromTo("#helix-glow", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power2.out" }, 0.1);
+          tl.to("#helix-glow", { scale: 1.08, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 2 }, 1.6);
+          tl.fromTo(rungs, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out", stagger: 0.018 }, 0.35);
+          tl.fromTo("#helix-eyebrow", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.15);
+          tl.fromTo("#helix-title .w", { opacity: 0, y: 74, rotation: -5 }, { opacity: 1, y: 0, rotation: 0, duration: 0.6, ease: "power3.out", stagger: 0.042 }, 0.35);
+          tl.fromTo("#helix-letters .letter", { opacity: 0, scale: 0.35 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.2)", stagger: 0.09 }, 1.45);
+          tl.fromTo("#helix-lede", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.95);
+        })();
+
+        /* =====================================================
+           SLIDE 2 · cell  [10, 26]   fragments 12.6 15.4 18.2 21.0 23.8
+           ===================================================== */
+        (function () {
+          var S = 10;
+          var host = el("cell-ribosomes");
+          var ribos = [];
+          for (var i = 0; i < 18; i++) {
+            var ang = i * ((Math.PI * 2) / 18) + hash(i) * 0.45;
+            var rad = 205 + hash(i + 7) * 92;
+            var dot = mk("div", "ribo");
+            dot.id = "cell-ribo-" + i;
+            dot.style.left = 350 + Math.cos(ang) * rad + "px";
+            dot.style.top = 350 + Math.sin(ang) * rad + "px";
+            host.appendChild(dot);
+            ribos.push(dot);
+          }
+          var d = { v: 0 };
+          var paint = function () {
+            var t = d.v * Math.PI * 2;
+            gsap.set("#cell-mito-1", { x: Math.sin(t) * 17, y: Math.cos(t * 0.8) * 13 });
+            gsap.set("#cell-mito-2", { x: Math.sin(t * 0.7 + 1.9) * 19, y: Math.cos(t * 1.1 + 0.6) * 14 });
+            gsap.set("#cell-mito-3", { x: Math.sin(t * 0.9 + 3.1) * 16, y: Math.cos(t * 0.75 + 2.2) * 15 });
+            gsap.set("#cell-nuc-wrap", { scale: 1 + Math.sin(t * 1.4) * 0.032 });
+            for (var i = 0; i < ribos.length; i++) {
+              gsap.set(ribos[i], { x: Math.sin(t * 1.3 + i) * 10, y: Math.cos(t * 1.1 + i * 0.7) * 10 });
+            }
+          };
+          var tl = mkScene();
+          tl.to(d, { v: 1, duration: 16, ease: "none", onUpdate: paint }, S);
+          tl.fromTo("#cell-eyebrow", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, S + 0.1);
+          tl.fromTo("#cell-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, S + 0.25);
+          tl.fromTo("#cell-membrane", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.9, ease: "back.out(1.4)" }, S + 0.5);
+
+          /* fragment 1 — membrane (settles by 12.6) */
+          tl.fromTo("#cell-ring", { opacity: 0, x: 350, y: 350, scale: 2.18 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 11.7);
+          tl.fromTo("#cell-card-1", { opacity: 0, x: 56 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 11.8);
+
+          /* fragment 2 — nucleus (settles by 15.4) */
+          tl.to("#cell-ring", { x: 350, y: 300, scale: 0.92, duration: 0.7, ease: "power3.inOut" }, 14.4);
+          tl.fromTo("#cell-nuc", { opacity: 0, scale: 0.45 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.9)" }, 14.45);
+          tl.fromTo("#cell-card-2", { opacity: 0, x: 56 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 14.6);
+
+          /* fragment 3 — mitochondria (settles by 18.2) */
+          tl.to("#cell-ring", { x: 528, y: 210, scale: 0.78, duration: 0.7, ease: "power3.inOut" }, 17.2);
+          tl.fromTo(["#cell-mito-2i", "#cell-mito-1i", "#cell-mito-3i"], { opacity: 0, scale: 0.35 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)", stagger: 0.13 }, 17.2);
+          tl.fromTo("#cell-card-3", { opacity: 0, x: 56 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 17.4);
+
+          /* fragment 4 — ribosomes + ER (settles by 21.0) */
+          tl.to("#cell-ring", { x: 470, y: 430, scale: 1.18, duration: 0.7, ease: "power3.inOut" }, 19.9);
+          tl.fromTo("#cell-ribosomes", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 19.9);
+          tl.fromTo("#cell-er", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, 19.9);
+          tl.fromTo(["#cell-er-path", "#cell-er-path2"], { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.85, ease: "power2.inOut", stagger: 0.12 }, 19.95);
+          tl.fromTo("#cell-card-4", { opacity: 0, x: 56 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 20.2);
+
+          /* fragment 5 — golgi (settles by 23.8) */
+          tl.to("#cell-ring", { x: 208, y: 208, scale: 0.7, duration: 0.7, ease: "power3.inOut" }, 22.7);
+          tl.fromTo("#cell-golgi", { opacity: 0, scale: 0.45 }, { opacity: 1, scale: 1, duration: 0.65, ease: "back.out(2)" }, 22.7);
+          tl.fromTo("#cell-card-5", { opacity: 0, x: 56 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 22.95);
+        })();
+
+        /* =====================================================
+           SLIDE 3 · dna  [26, 40]   fragments 28.6 31.4 34.2 37.4
+           ===================================================== */
+        (function () {
+          var S = 26;
+          var host = el("dna-rungs");
+          var seq = ["A", "T", "G", "C", "T", "A", "C", "G", "A", "T"];
+          var atTop = [], atBot = [], atBond = [], gcTop = [], gcBot = [], gcBond = [];
+          for (var i = 0; i < seq.length; i++) {
+            var x = 40 + i * 116;
+            var t = seq[i],
+              b = COMP[t];
+            var te = mk("div", "base " + BCLS[t]);
+            te.id = "dna-top-" + i;
+            te.textContent = t;
+            te.style.left = x + "px";
+            te.style.top = "134px";
+            var be = mk("div", "base " + BCLS[b]);
+            be.id = "dna-bot-" + i;
+            be.textContent = b;
+            be.style.left = x + "px";
+            be.style.top = "306px";
+            var bo = mk("div", "bond");
+            bo.id = "dna-bond-" + i;
+            bo.style.left = x + "px";
+            bo.style.top = "242px";
+            var nBonds = t === "A" || t === "T" ? 2 : 3;
+            for (var k = 0; k < nBonds; k++) bo.appendChild(mk("span"));
+            host.appendChild(bo);
+            host.appendChild(te);
+            host.appendChild(be);
+            if (nBonds === 2) {
+              atTop.push(te); atBot.push(be); atBond.push(bo);
+            } else {
+              gcTop.push(te); gcBot.push(be); gcBond.push(bo);
+            }
+          }
+          var d = { v: 0 };
+          var paint = function () {
+            gsap.set("#dna-rig", {
+              rotation: Math.sin(d.v * Math.PI * 2) * 1.1,
+              y: Math.sin(d.v * Math.PI * 4) * 7
+            });
+          };
+          var cnt = { v: 0 };
+          var out = el("dna-count");
+          var tl = mkScene();
+          tl.to(d, { v: 1, duration: 14, ease: "none", onUpdate: paint }, S);
+          tl.fromTo("#dna-eyebrow", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, S + 0.1);
+          tl.fromTo("#dna-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, S + 0.25);
+
+          /* fragment 1 — the empty ladder (settles by 28.6) */
+          tl.fromTo(["#dna-rail-top", "#dna-rail-bottom"], { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.9, ease: "power3.out", stagger: 0.14 }, 27.2);
+          tl.fromTo("#dna-legend-title", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 27.9);
+
+          /* fragment 2 — A-T pairs lock (settles by 31.4) */
+          tl.fromTo(atTop, { opacity: 0, y: -150 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.07 }, 30.0);
+          tl.fromTo(atBot, { opacity: 0, y: 150 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.07 }, 30.0);
+          tl.fromTo(atBond, { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.35, ease: "back.out(2.4)", stagger: 0.07 }, 30.5);
+          tl.fromTo("#dna-legend-at", { opacity: 0, x: 44 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 30.4);
+
+          /* fragment 3 — G-C pairs lock (settles by 34.2) */
+          tl.fromTo(gcTop, { opacity: 0, y: -150 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.09 }, 32.8);
+          tl.fromTo(gcBot, { opacity: 0, y: 150 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.09 }, 32.8);
+          tl.fromTo(gcBond, { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.35, ease: "back.out(2.4)", stagger: 0.09 }, 33.3);
+          tl.fromTo("#dna-legend-gc", { opacity: 0, x: 44 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 33.2);
+
+          /* fragment 4 — scale readout + branch prompt (settles by 37.4) */
+          tl.fromTo("#dna-readout", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 35.6);
+          tl.fromTo(cnt, { v: 0 }, {
+            v: 3088000000,
+            duration: 1.5,
+            ease: "power2.out",
+            onUpdate: function () {
+              out.textContent = comma(Math.round(cnt.v));
+            }
+          }, 35.7);
+          tl.fromTo("#dna-prompt", { opacity: 0, y: 34, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: "back.out(1.6)" }, 36.4);
+          tl.to("#dna-prompt", { scale: 1.03, duration: 0.75, ease: "sine.inOut", yoyo: true, repeat: 1 }, 37.9);
+        })();
+
+        /* =====================================================
+           SLIDE 4 · dogma  [40, 58]   fragments 42.4 46.4 50.4 54.6
+           ===================================================== */
+        (function () {
+          var S = 40;
+          var tickHost = el("dg-dna-ticks");
+          var ticks = [];
+          for (var i = 0; i < 24; i++) {
+            var t = mk("div", "dg-tick");
+            t.id = "dg-tick-" + i;
+            t.style.left = 12 + i * 49 + "px";
+            t.style.background = i % 2 ? "rgba(56,189,248,0.8)" : "rgba(74,222,128,0.8)";
+            tickHost.appendChild(t);
+            ticks.push(t);
+          }
+          var codonHost = el("dg-codons");
+          for (var j = 0; j < 20; j++) {
+            var c = mk("div", "dg-codon");
+            c.id = "dg-codon-" + j;
+            c.style.left = 24 + j * 60 + "px";
+            codonHost.appendChild(c);
+          }
+          var chainHost = el("dg-chain");
+          var beads = [], links = [];
+          for (var k = 0; k < 10; k++) {
+            if (k > 0) {
+              var ln = mk("div", "dg-link");
+              ln.id = "dg-link-" + k;
+              ln.style.left = 60 + (k - 1) * 118 + "px";
+              ln.style.width = "118px";
+              chainHost.appendChild(ln);
+              links.push(ln);
+            }
+            var bd = mk("div", "dg-bead");
+            bd.id = "dg-bead-" + k;
+            bd.style.left = 60 + k * 118 + "px";
+            chainHost.appendChild(bd);
+            beads.push(bd);
+          }
+          var tl = mkScene();
+          tl.fromTo("#dogma-eyebrow", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, S + 0.1);
+          tl.fromTo("#dogma-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, S + 0.25);
+
+          /* fragment 1 — the DNA template (settles by 42.4) */
+          tl.fromTo("#dg-label-1", { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 41.0);
+          tl.fromTo(["#dg-dna-rail-a", "#dg-dna-rail-b"], { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out" }, 41.1);
+          tl.fromTo(ticks, { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.32, ease: "power2.out", stagger: 0.012 }, 41.5);
+
+          /* fragment 2 — transcription runs to completion (settles by 46.4) */
+          tl.fromTo("#dg-arrow-1", { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.35, ease: "power2.out" }, 43.0);
+          tl.fromTo("#dg-label-2", { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 43.1);
+          tl.fromTo("#dg-poly", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 43.3);
+          tl.fromTo("#dg-rna-bar", { scaleX: 0 }, { scaleX: 1, duration: 2.4, ease: "none" }, 43.7);
+          tl.fromTo("#dg-poly", { x: 0 }, { x: 1096, duration: 2.4, ease: "none" }, 43.7);
+
+          /* fragment 3 — translation runs to completion (settles by 50.4) */
+          tl.fromTo("#dg-arrow-2", { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.35, ease: "power2.out" }, 46.9);
+          tl.fromTo("#dg-label-3", { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 47.0);
+          tl.fromTo("#dg-mrna", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, 47.1);
+          tl.fromTo(".dg-codon", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none", stagger: 0.012 }, 47.3);
+          tl.fromTo("#dg-ribo", { opacity: 0, scale: 0.5, x: 0 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 47.4);
+          tl.fromTo("#dg-ribo", { x: 0 }, { x: 1046, duration: 2.3, ease: "none" }, 47.9);
+          for (var m = 0; m < beads.length; m++) {
+            tl.fromTo(beads[m], { opacity: 0, scale: 0, y: 26 }, { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: "back.out(2.6)" }, 47.95 + m * 0.215);
+            if (m > 0) {
+              tl.fromTo(links[m - 1], { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.2, ease: "power2.out" }, 47.9 + m * 0.215);
+            }
+          }
+
+          /* fragment 4 — the chain folds into a protein (settles by 54.6) */
+          tl.fromTo("#dg-chain", { opacity: 1, scale: 1, rotation: 0, x: 0 }, { opacity: 0, scale: 0.28, rotation: -22, x: 420, duration: 0.9, ease: "power3.inOut" }, 53.2);
+          tl.fromTo("#dg-folded", { opacity: 0, scale: 0.25, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.85, ease: "back.out(1.7)" }, 53.5);
+          tl.to(["#dg-ribo", "#dg-poly"], { opacity: 0.18, duration: 0.7, ease: "none" }, 53.2);
+          tl.to("#dg-folded", { scale: 1.05, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 1 }, 55.2);
+        })();
+
+        /* =====================================================
+           SLIDE 5 · mitosis  [58, 74]   fragments 60.2 63.0 65.8 68.6 71.6
+           ===================================================== */
+        (function () {
+          var S = 58;
+          var COL = ["#4ade80", "#38bdf8", "#fbbf24", "#f472b6"];
+          var scatter = [[432, 148], [686, 168], [452, 366], [700, 352]];
+          var plate = [[560, 150], [560, 232], [560, 314], [560, 396]];
+          var host = el("mit-chroms");
+          var chroms = [], leftT = [], rightT = [];
+          for (var i = 0; i < 4; i++) {
+            var c = mk("div", "chrom");
+            c.id = "mit-c" + i;
+            var a = mk("div", "chromatid");
+            a.id = "mit-c" + i + "-a";
+            a.style.left = "-13px";
+            var b = mk("div", "chromatid");
+            b.id = "mit-c" + i + "-b";
+            b.style.left = "-13px";
+            var ta = mk("div", "tilt");
+            ta.style.transform = "rotate(14deg)";
+            ta.style.background = COL[i];
+            var tb = mk("div", "tilt");
+            tb.style.transform = "rotate(-14deg)";
+            tb.style.background = COL[i];
+            a.appendChild(ta);
+            b.appendChild(tb);
+            c.appendChild(a);
+            c.appendChild(b);
+            host.appendChild(c);
+            chroms.push(c);
+            leftT.push(a);
+            rightT.push(b);
+          }
+          var svg = el("mit-spindle");
+          var fibres = [];
+          for (var f = 0; f < 4; f++) {
+            var mkPath = function (d2, id) {
+              var pth = document.createElementNS("http://www.w3.org/2000/svg", "path");
+              pth.setAttribute("d", d2);
+              pth.setAttribute("pathLength", "1");
+              pth.setAttribute("stroke", "rgba(234,246,242,0.42)");
+              pth.setAttribute("stroke-width", "4");
+              pth.setAttribute("fill", "none");
+              pth.setAttribute("stroke-linecap", "round");
+              pth.id = id;
+              svg.appendChild(pth);
+              return pth;
+            };
+            fibres.push(mkPath("M210 260 L536 " + plate[f][1], "mit-fib-l" + f));
+            fibres.push(mkPath("M894 260 L584 " + plate[f][1], "mit-fib-r" + f));
+          }
+          var chips = ["#mit-chip-1", "#mit-chip-2", "#mit-chip-3", "#mit-chip-4"];
+          var tl = mkScene();
+          tl.fromTo("#mit-eyebrow", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, S + 0.1);
+          tl.fromTo("#mit-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, S + 0.25);
+          tl.fromTo("#mit-mother", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.9, ease: "back.out(1.4)" }, S + 0.45);
+          tl.fromTo(chips, { opacity: 0, y: 26 }, { opacity: 0.38, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.08 }, S + 0.85);
+          tl.fromTo(["#mit-d-left", "#mit-d-right"], { opacity: 0, scale: 0.8 }, { opacity: 0, scale: 0.8, duration: 0.1, ease: "none" }, S + 0.1);
+
+          /* fragment 1 — prophase (settles by 60.2) */
+          for (var p1 = 0; p1 < 4; p1++) {
+            tl.fromTo(chroms[p1], { opacity: 0, x: scatter[p1][0], y: scatter[p1][1], scale: 1.55 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 59.2 + p1 * 0.09);
+          }
+          tl.to(chips[0], { opacity: 1, scale: 1.03, backgroundColor: "rgba(74,222,128,0.14)", duration: 0.45, ease: "power2.out" }, 59.6);
+
+          /* fragment 2 — metaphase (settles by 63.0) */
+          tl.fromTo(["#mit-pole-l", "#mit-pole-r"], { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 61.2);
+          tl.fromTo(fibres, { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 1.0, ease: "power2.inOut", stagger: 0.05 }, 61.4);
+          for (var p2 = 0; p2 < 4; p2++) {
+            tl.to(chroms[p2], { x: plate[p2][0], y: plate[p2][1], duration: 1.1, ease: "power3.inOut" }, 61.6 + p2 * 0.06);
+          }
+          tl.to(chips[0], { opacity: 0.55, scale: 1, backgroundColor: "rgba(8,24,32,0.7)", duration: 0.4 }, 62.4);
+          tl.to(chips[1], { opacity: 1, scale: 1.03, backgroundColor: "rgba(56,189,248,0.14)", duration: 0.45, ease: "power2.out" }, 62.4);
+
+          /* fragment 3 — anaphase (settles by 65.8) */
+          tl.fromTo(leftT, { x: 0 }, { x: -212, duration: 1.05, ease: "power3.inOut", stagger: 0.05 }, 64.4);
+          tl.fromTo(rightT, { x: 0 }, { x: 212, duration: 1.05, ease: "power3.inOut", stagger: 0.05 }, 64.4);
+          tl.to(chips[1], { opacity: 0.55, scale: 1, backgroundColor: "rgba(8,24,32,0.7)", duration: 0.4 }, 65.2);
+          tl.to(chips[2], { opacity: 1, scale: 1.03, backgroundColor: "rgba(251,191,36,0.14)", duration: 0.45, ease: "power2.out" }, 65.2);
+
+          /* fragment 4 — telophase (settles by 68.6) */
+          tl.to("#mit-mother", { opacity: 0.07, scale: 1.04, duration: 0.9, ease: "power2.inOut" }, 67.2);
+          tl.to(["#mit-d-left", "#mit-d-right"], { opacity: 1, scale: 1, duration: 0.9, ease: "back.out(1.5)" }, 67.2);
+          tl.to(fibres, { opacity: 0, duration: 0.6, ease: "none" }, 67.2);
+          tl.to(["#mit-pole-l", "#mit-pole-r"], { opacity: 0.25, duration: 0.6, ease: "none" }, 67.2);
+          tl.to(chips[2], { opacity: 0.55, scale: 1, backgroundColor: "rgba(8,24,32,0.7)", duration: 0.4 }, 68.0);
+          tl.to(chips[3], { opacity: 1, scale: 1.03, backgroundColor: "rgba(244,114,182,0.14)", duration: 0.45, ease: "power2.out" }, 68.0);
+
+          /* fragment 5 — two daughter cells (settles by 71.6) */
+          tl.to("#mit-d-left", { x: -46, duration: 0.9, ease: "power3.inOut" }, 70.4);
+          tl.to("#mit-d-right", { x: 46, duration: 0.9, ease: "power3.inOut" }, 70.4);
+          for (var p3 = 0; p3 < 4; p3++) {
+            tl.to(leftT[p3], { x: -196, duration: 0.9, ease: "power3.inOut" }, 70.4);
+            tl.to(rightT[p3], { x: 196, duration: 0.9, ease: "power3.inOut" }, 70.4);
+          }
+          tl.to(chips, { opacity: 1, duration: 0.5, ease: "power2.out", stagger: 0.06 }, 70.6);
+        })();
+
+        /* =====================================================
+           SLIDE 6 · photosynthesis  [74, 88]   fragments 76.2 79.2 82.2 85.4
+           ===================================================== */
+        (function () {
+          var S = 74;
+          var rays = el("ph-rays");
+          for (var r = 0; r < 12; r++) {
+            var ray = mk("div", "ph-ray");
+            ray.id = "ph-ray-" + r;
+            ray.style.transform = "rotate(" + r * 30 + "deg)";
+            rays.appendChild(ray);
+          }
+          var phost = el("ph-photons");
+          var photons = [];
+          for (var i = 0; i < 16; i++) {
+            var d0 = mk("div", "photon");
+            d0.id = "ph-photon-" + i;
+            phost.appendChild(d0);
+            photons.push(d0);
+          }
+          var bhost = el("ph-bubbles");
+          var bubbles = [];
+          for (var j = 0; j < 7; j++) {
+            var b0 = mk("div", "bubble");
+            b0.id = "ph-bubble-" + j;
+            bhost.appendChild(b0);
+            bubbles.push(b0);
+          }
+          var d = { v: 0 };
+          var paint = function () {
+            var p = d.v;
+            gsap.set("#ph-rays", { rotation: p * 216 });
+            for (var i = 0; i < photons.length; i++) {
+              var t = (p * 3.2 + i / photons.length) % 1;
+              gsap.set(photons[i], {
+                x: 150 + 710 * t,
+                y: 120 + 205 * t - Math.sin(Math.PI * t) * 76,
+                opacity: Math.sin(Math.PI * t)
+              });
+            }
+            for (var k = 0; k < bubbles.length; k++) {
+              var t2 = (p * 2.4 + k / bubbles.length) % 1;
+              gsap.set(bubbles[k], {
+                x: 1252 + Math.sin(t2 * 6.2 + k) * 24,
+                y: 500 - t2 * 280,
+                opacity: Math.sin(Math.PI * t2) * 0.95
+              });
+            }
+          };
+          var tl = mkScene();
+          tl.to(d, { v: 1, duration: 13.4, ease: "none", onUpdate: paint }, S + 0.3);
+          tl.fromTo("#ph-eyebrow", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, S + 0.1);
+          tl.fromTo("#ph-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, S + 0.25);
+
+          /* fragment 1 — the leaf and its chloroplast (settles by 76.2) */
+          tl.fromTo("#ph-leaf", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 74.7);
+          tl.fromTo(["#ph-leaf-path", "#ph-leaf-vein"], { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut", stagger: 0.14 }, 74.7);
+          tl.fromTo("#ph-chloro", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.75, ease: "back.out(1.7)" }, 75.2);
+          tl.fromTo(".thylakoid", { scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: "back.out(2)", stagger: 0.08 }, 75.5);
+
+          /* fragment 2 — photons arrive (settles by 79.2) */
+          tl.fromTo("#ph-sun", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.8)" }, 77.9);
+          tl.fromTo("#ph-photons", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "none" }, 78.2);
+
+          /* fragment 3 — the inputs go in (settles by 82.2) */
+          tl.fromTo("#ph-in-co2", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 80.5);
+          tl.fromTo("#ph-in-h2o", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 80.7);
+          tl.to("#ph-in-co2", { x: 396, y: -18, duration: 0.9, ease: "power2.inOut" }, 81.2);
+          tl.to("#ph-in-h2o", { x: 396, y: 8, duration: 0.9, ease: "power2.inOut" }, 81.3);
+
+          /* fragment 4 — sugar and oxygen come out (settles by 85.4) */
+          tl.fromTo("#ph-sugar", { opacity: 0, scale: 0.3, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, 83.6);
+          tl.fromTo(["#ph-bubbles", "#ph-out-label"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "none" }, 83.8);
+          tl.fromTo("#ph-eq > *", { opacity: 0, y: 30, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)", stagger: 0.05 }, 84.4);
+        })();
+
+        /* =====================================================
+           SLIDE 7 · tree  [88, 102]   fragments 90.2 93.2 96.2 99.4
+           ===================================================== */
+        (function () {
+          var S = 88;
+          var tl = mkScene();
+          tl.fromTo("#tree-eyebrow", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, S + 0.1);
+          tl.fromTo("#tree-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, S + 0.25);
+          tl.fromTo("#tree-axis > *", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.07 }, S + 0.6);
+
+          var draw = function (sel, at, dur) {
+            tl.fromTo(sel, { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: dur, ease: "power2.inOut" }, at);
+          };
+          var pop = function (sel, at) {
+            tl.fromTo(sel, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.4)" }, at);
+          };
+          var label = function (sel, at) {
+            tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, at);
+          };
+
+          /* fragment 1 — LUCA (settles by 90.2) */
+          pop("#tr-n0", 89.1);
+          draw("#tr-e1", 89.3, 0.6);
+          label("#tr-l0", 89.6);
+
+          /* fragment 2 — the first split (settles by 93.2) */
+          pop("#tr-n1", 91.8);
+          draw("#tr-e2", 92.0, 0.85);
+          draw("#tr-e3", 92.1, 0.85);
+          label("#tr-l1", 92.6);
+
+          /* fragment 3 — archaea (settles by 96.2) */
+          pop("#tr-n2", 94.8);
+          draw("#tr-e4", 95.0, 0.85);
+          label("#tr-l2", 95.6);
+
+          /* fragment 4 — the eukaryote leaves (settles by 99.4) */
+          pop("#tr-n3", 97.6);
+          draw("#tr-e5", 97.7, 0.7);
+          draw("#tr-e6", 98.1, 0.75);
+          draw("#tr-e7", 98.2, 0.75);
+          draw("#tr-e8", 98.3, 0.75);
+          label("#tr-l3", 98.7);
+          label("#tr-l4", 98.8);
+          label("#tr-l5", 98.9);
+          tl.fromTo("#tree-note", { opacity: 0, x: 44 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 98.6);
+        })();
+
+        /* =====================================================
+           SLIDE 8 · close  [102, 112]   fragments 104.0 106.5 109.0
+           ===================================================== */
+        (function () {
+          var S = 102;
+          var host = el("close-helix");
+          var dots = [];
+          for (var i = 0; i < 18; i++) {
+            var dd = mk("div", "close-dot");
+            dd.id = "close-dot-" + i;
+            host.appendChild(dd);
+            dots.push(dd);
+          }
+          var d = { v: 0 };
+          var paint = function () {
+            for (var i = 0; i < dots.length; i++) {
+              var ph = i * 0.5 + d.v * Math.PI * 2 * 1.6;
+              var s = Math.sin(ph);
+              gsap.set(dots[i], {
+                x: s * 74,
+                y: i * 16 - 136,
+                scale: 0.6 + 0.4 * ((Math.cos(ph) + 1) / 2),
+                opacity: 0.2 + 0.5 * ((Math.cos(ph) + 1) / 2)
+              });
+            }
+          };
+          var v1 = { v: 0 }, v2 = { v: 0 }, v3 = { v: 0 };
+          var o1 = el("close-v-1"), o2 = el("close-v-2"), o3 = el("close-v-3");
+          var tl = mkScene();
+          tl.to(d, { v: 1, duration: 9.6, ease: "none", onUpdate: paint }, S + 0.2);
+          tl.fromTo("#close-eyebrow", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, S + 0.1);
+          tl.fromTo("#close-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, S + 0.25);
+          tl.fromTo("#close-hint", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, S + 1.0);
+
+          /* fragment 1 (settles by 104.0) */
+          tl.fromTo("#close-stat-1", { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 102.9);
+          tl.fromTo(v1, { v: 0 }, { v: 37.2, duration: 0.9, ease: "power2.out", onUpdate: function () { o1.textContent = oneDec(v1.v); } }, 103.05);
+
+          /* fragment 2 (settles by 106.5) */
+          tl.fromTo("#close-stat-2", { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 105.3);
+          tl.fromTo(v2, { v: 0 }, { v: 3.1, duration: 0.9, ease: "power2.out", onUpdate: function () { o2.textContent = oneDec(v2.v); } }, 105.45);
+
+          /* fragment 3 (settles by 109.0) */
+          tl.fromTo("#close-stat-3", { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 107.5);
+          tl.fromTo(v3, { v: 0 }, { v: 8.7, duration: 0.9, ease: "power2.out", onUpdate: function () { o3.textContent = oneDec(v3.v); } }, 107.65);
+          tl.fromTo("#close-line", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, 108.1);
+        })();
+
+        /* =====================================================
+           BRANCH 1 · repl-1  [112, 122]   fragments 114 117 120
+           ===================================================== */
+        (function () {
+          var S = 112;
+          var host = el("rp-rungs");
+          var SEQ = "ATGCATGGCTAACGTCAG";
+          var N = SEQ.length;
+          var tops = [], bots = [], bonds = [];
+          for (var i = 0; i < N; i++) {
+            var x = 40 + i * 76;
+            var t = SEQ[i], b = COMP[t];
+            var te = mk("div", "rp-node " + BCLS[t]);
+            te.id = "rp-top-" + i;
+            te.textContent = t;
+            te.style.left = x + "px";
+            te.style.top = "190px";
+            var be = mk("div", "rp-node " + BCLS[b]);
+            be.id = "rp-bot-" + i;
+            be.textContent = b;
+            be.style.left = x + "px";
+            be.style.top = "270px";
+            var bo = mk("div", "rp-bond");
+            bo.id = "rp-bond-" + i;
+            bo.style.left = x + "px";
+            bo.style.top = "230px";
+            host.appendChild(bo);
+            host.appendChild(te);
+            host.appendChild(be);
+            tops.push(te);
+            bots.push(be);
+            bonds.push(bo);
+          }
+          var d = { v: 0 };
+          var paint = function () {
+            var head = d.v * (N + 3) - 1.5;
+            for (var i = 0; i < N; i++) {
+              var e = smooth(clamp(head - i, 0, 1));
+              gsap.set(tops[i], { y: -e * 88 });
+              gsap.set(bots[i], { y: e * 88 });
+              gsap.set(bonds[i], { scaleY: 1 - e, opacity: 1 - e });
+            }
+            gsap.set("#rp-helicase", { x: clamp(head, 0, N - 1) * 76 - 70 });
+          };
+          var tl = mkScene();
+          tl.to(d, { v: 1, duration: 9, ease: "none", onUpdate: paint }, S + 0.4);
+          tl.fromTo("#rp1-tag", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, S + 0.1);
+          tl.fromTo("#rp1-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, S + 0.25);
+          tl.fromTo(tops, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.024 }, S + 0.4);
+          tl.fromTo(bots, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.024 }, S + 0.45);
+          tl.fromTo("#rp-helicase", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, S + 0.7);
+          tl.fromTo("#rp1-card-1", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 113.1);
+          tl.fromTo("#rp1-card-2", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 116.1);
+          tl.fromTo("#rp1-card-3", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 119.1);
+        })();
+
+        /* =====================================================
+           BRANCH 2 · repl-2  [122, 132]   fragments 124 127 130
+           ===================================================== */
+        (function () {
+          var S = 122;
+          var SEQ = "ATGCATGGCTAACGTC";
+          var N = SEQ.length;
+          var rig = el("rp2-rig");
+          el("rp2-rail-top").style.top = "40px";
+          el("rp2-rail-bottom").style.top = "468px";
+          el("rp2-label-top").style.top = "0px";
+          el("rp2-label-bottom").style.top = "486px";
+
+          var leadRail = mk("div", "rp2-rail");
+          leadRail.id = "rp2-rail-lead";
+          leadRail.style.top = "208px";
+          leadRail.style.background = "rgba(56,189,248,0.85)";
+          rig.appendChild(leadRail);
+
+          var lagRails = [];
+          for (var g = 0; g < 4; g++) {
+            var seg = mk("div", "rp2-rail");
+            seg.id = "rp2-rail-lag-" + g;
+            seg.style.top = "300px";
+            seg.style.left = g * 340 + "px";
+            seg.style.width = "310px";
+            seg.style.background = "rgba(251,191,36,0.85)";
+            rig.appendChild(seg);
+            lagRails.push(seg);
+          }
+
+          var topHost = el("rp2-top"), botHost = el("rp2-bottom");
+          var tTpl = [], tNew = [], bTpl = [], bNew = [];
+          for (var i = 0; i < N; i++) {
+            var x = 40 + i * 84;
+            var t = SEQ[i], c = COMP[t];
+            var mkNode = function (letter, y, host2, id, extra) {
+              var n = mk("div", "rp-node " + BCLS[letter] + (extra ? " " + extra : ""));
+              n.id = id;
+              n.textContent = letter;
+              n.style.left = x + "px";
+              n.style.top = y + "px";
+              host2.appendChild(n);
+              return n;
+            };
+            tTpl.push(mkNode(t, 90, topHost, "rp2-tt-" + i));
+            tNew.push(mkNode(c, 158, topHost, "rp2-tn-" + i, "rp-new"));
+            bTpl.push(mkNode(c, 418, botHost, "rp2-bt-" + i));
+            bNew.push(mkNode(t, 350, botHost, "rp2-bn-" + i, "rp-new"));
+          }
+
+          var tl = mkScene();
+          tl.fromTo("#rp2-tag", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, S + 0.1);
+          tl.fromTo("#rp2-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, S + 0.25);
+          tl.fromTo("#rp2-hint", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, S + 1.0);
+
+          /* fragment 1 — two exposed templates (settles by 124) */
+          tl.fromTo(["#rp2-rail-top", "#rp2-rail-bottom"], { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.out", stagger: 0.1 }, 122.6);
+          tl.fromTo(tTpl, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.026 }, 122.9);
+          tl.fromTo(bTpl, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.026 }, 123.0);
+          tl.fromTo(["#rp2-label-top", "#rp2-label-bottom"], { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out", stagger: 0.1 }, 123.2);
+
+          /* fragment 2 — leading strand, built continuously (settles by 127) */
+          tl.fromTo(leadRail, { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 1.2, ease: "power2.inOut" }, 125.2);
+          tl.fromTo(tNew, { opacity: 0, y: 92, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)", stagger: 0.03 }, 125.3);
+
+          /* fragment 3 — lagging strand, stitched backwards (settles by 130) */
+          var order = [3, 2, 1, 0];
+          for (var gi = 0; gi < 4; gi++) {
+            var g2 = order[gi];
+            var at = 128.0 + gi * 0.42;
+            tl.fromTo(lagRails[g2], { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.4, ease: "power2.out" }, at);
+            tl.fromTo(bNew.slice(g2 * 4, g2 * 4 + 4), { opacity: 0, y: -92, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(2)", stagger: 0.05 }, at);
+          }
+          tl.fromTo("#rp2-card-1", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 129.1);
+          tl.to("#rp2-card-1", { scale: 1.012, duration: 0.95, ease: "sine.inOut", yoyo: true, repeat: 1 }, 130.05);
+        })();
+        window.__timelines["root"] = MASTER;
+      })();
     </script>
   </body>
 </html>
